@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeMainCode · Welcome to WeCode</title>
+<meta name="description" content="WeMainCode is the front door of WeCode: create your WeCode ID, sign in, and open the WeCode app and WeCode Parts shop.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23131a2b'/><text x='16' y='21' font-size='13' text-anchor='middle' fill='%23ff6b4a' font-family='Arial' font-weight='700'>WC</text></svg>">
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#262a33;--text:#eef0f4;--muted:#9aa1ad;--accent:#ff6b4a;--ok:#2fd27f}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#2a1a17 0,transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--accent)}header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;max-width:1100px;margin:auto}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:20px}.mark{width:34px;height:34px;border-radius:9px;background:#131a2b;display:grid;place-items:center;color:var(--accent);font-size:13px;border:1px solid var(--line)}
+nav button,.btn{background:none;border:1px solid var(--line);color:var(--text);padding:9px 16px;border-radius:10px;font:inherit;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}.btn.block{width:100%;padding:12px}
+main{max-width:1100px;margin:auto;padding:20px 28px 60px}.hero{padding:60px 0 30px;max-width:720px}
+.eyebrow{color:var(--accent);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:12px 0}p.lede{color:var(--muted);font-size:18px;line-height:1.6}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0 0 14px;line-height:1.5}
+.auth{max-width:420px;margin:40px auto}.auth h2{margin:0 0 6px}.auth .sub{color:var(--muted);margin:0 0 20px}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c0e12;color:var(--text);font:inherit}
+.err{color:#ff7d7d;font-size:14px;min-height:20px;margin-top:10px}.switch{text-align:center;color:var(--muted);margin-top:16px;font-size:14px}.switch a{cursor:pointer}
+.id{font-family:ui-monospace,Menlo,monospace;font-size:28px;letter-spacing:.06em;background:#0c0e12;border:1px dashed var(--accent);border-radius:12px;padding:16px;text-align:center;margin:16px 0}
+.hidden{display:none}footer{color:var(--muted);text-align:center;padding:30px;font-size:14px;border-top:1px solid var(--line)}
+.tabs{display:flex;gap:8px;margin-bottom:6px}.tabs button{flex:1}.tabs button.on{border-color:var(--accent);color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="mark">WC</div>WeMainCode</div>
+  <nav id="nav"></nav>
+</header>
+<main>
+  <!-- Welcome -->
+  <section id="v-home">
+    <div class="hero">
+      <div class="eyebrow">Welcome to WeCode</div>
+      <h1>One ID for everything WeCode.</h1>
+      <p class="lede">WeMainCode is where it starts. Create your WeCode ID once, then use it to open the WeCode study and work app and the WeCode Parts shop for engineering students.</p>
+      <div class="cta"><button class="btn primary" data-go="signup">Create your WeCode ID</button><button class="btn" data-go="signin">I already have one</button></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>WeCode app</h3><p>Notes, tasks, your class timetable, a study helper and a team page with WC- IDs.</p><a class="btn" href="https://zidansharif.github.io/wecode-site/" target="_blank" rel="noopener">Open the app</a></div>
+      <div class="card"><h3>WeCode Parts</h3><p>Engineering parts and project kits, from Arduino boards to a robotic arm, with build guides and pre-orders.</p><a class="btn" href="https://zidansharif.github.io/wecode-parts/" target="_blank" rel="noopener">Open the shop</a></div>
+      <div class="card"><h3>Your WeCode ID</h3><p>Sign up with your name, email and password and you get an ID like WC-123456 to sign in with next time.</p><button class="btn" data-go="signup">Get my ID</button></div>
+    </div>
+  </section>
+
+  <!-- Sign up -->
+  <section id="v-signup" class="auth card hidden">
+    <h2>Create your WeCode ID</h2><p class="sub">It takes a few seconds.</p>
+    <form id="f-signup">
+      <label>Full name</label><input name="name" required autocomplete="name">
+      <label>Email</label><input name="email" type="email" required autocomplete="email">
+      <label>Password</label><input name="password" type="password" minlength="6" required autocomplete="new-password">
+      <div class="err" id="e-signup"></div>
+      <button class="btn primary block">Create account</button>
+    </form>
+    <div class="switch">Already have an ID? <a data-go="signin">Sign in</a></div>
+  </section>
+
+  <!-- New ID -->
+  <section id="v-newid" class="auth card hidden">
+    <h2>Welcome, <span id="nid-name"></span>!</h2><p class="sub">This is your WeCode ID. Save it, you can sign in with it next time.</p>
+    <div class="id" id="nid"></div>
+    <button class="btn block" id="copy">Copy ID</button><div style="height:10px"></div>
+    <button class="btn primary block" data-go="dash">Continue</button>
+  </section>
+
+  <!-- Sign in -->
+  <section id="v-signin" class="auth card hidden">
+    <h2>Sign in</h2><p class="sub">Use your email and password, or just your WeCode ID.</p>
+    <div class="tabs"><button class="btn on" id="t-email">Email</button><button class="btn" id="t-id">WeCode ID</button></div>
+    <form id="f-email">
+      <label>Email</label><input name="email" type="email" required autocomplete="email">
+      <label>Password</label><input name="password" type="password" required autocomplete="current-password">
+      <div class="err" id="e-email"></div><button class="btn primary block">Sign in</button>
+    </form>
+    <form id="f-id" class="hidden">
+      <label>WeCode ID</label><input name="id" placeholder="WC-123456" required>
+      <div class="err" id="e-id"></div><button class="btn primary block">Sign in with ID</button>
+    </form>
+    <div class="switch">New here? <a data-go="signup">Create your WeCode ID</a></div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="v-dash" class="hidden">
+    <div class="hero" style="padding-top:30px">
+      <div class="eyebrow">Signed in</div>
+      <h1>Hi, <span id="d-name"></span> 👋</h1>
+      <p class="lede">Your WeCode ID is <b id="d-id" style="color:var(--text)"></b>. Pick where you want to go.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>WeCode app</h3><p>Study, timetable, tasks and your team.</p><a class="btn primary" href="https://zidansharif.github.io/wecode-site/" target="_blank" rel="noopener">Open WeCode</a></div>
+      <div class="card"><h3>WeCode Parts</h3><p>Shop parts and kits, and check your pre-orders.</p><a class="btn primary" href="https://zidansharif.github.io/wecode-parts/" target="_blank" rel="noopener">Open the shop</a></div>
+      <div class="card"><h3>Contact Zidan Sharif</h3><p>Questions about WeCode or an order.</p><a class="btn" href="mailto:zidansharif26@gmail.com?subject=WeCode">Email Zidan</a></div>
+    </div>
+  </section>
+</main>
+<footer>WeMainCode, part of WeCode by Zidan Sharif · Accounts are saved in this browser for now.</footer>
+<script>
+const KEY='wemaincode.users',SES='wemaincode.session';
+const users=()=>JSON.parse(localStorage.getItem(KEY)||'[]');const save=u=>localStorage.setItem(KEY,JSON.stringify(u));
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function newId(){const all=users().map(u=>u.id);let id;do{id='WC-'+String(Math.floor(100000+Math.random()*900000))}while(all.includes(id));return id}
+const me=()=>{const id=localStorage.getItem(SES);return users().find(u=>u.id===id)};
+const views=['home','signup','newid','signin','dash'];
+function go(v){if(v==='dash'&&!me())v='signin';views.forEach(x=>document.getElementById('v-'+x).classList.toggle('hidden',x!==v));
+  const u=me();document.getElementById('nav').innerHTML=u?`<button data-go="dash">${u.id}</button> <button id="out">Sign out</button>`:`<button data-go="signin">Sign in</button> <button class="btn primary" data-go="signup">Sign up</button>`;
+  if(u){document.getElementById('d-name').textContent=u.name.split(' ')[0];document.getElementById('d-id').textContent=u.id}
+  location.hash=v==='home'?'':v;window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}
+  if(e.target.id==='out'){localStorage.removeItem(SES);go('home')}});
+document.getElementById('f-signup').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),email=f.get('email').trim().toLowerCase();
+  const all=users();if(all.some(u=>u.email===email)){document.getElementById('e-signup').textContent='That email already has a WeCode ID. Sign in instead.';return}
+  const u={id:newId(),name:f.get('name').trim(),email,pw:await hash(f.get('password')),created:new Date().toISOString()};all.push(u);save(all);localStorage.setItem(SES,u.id);
+  document.getElementById('nid').textContent=u.id;document.getElementById('nid-name').textContent=u.name.split(' ')[0];e.target.reset();go('newid')};
+document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('nid').textContent);e.target.textContent='Copied!'}catch{e.target.textContent='Select the ID above to copy it'}};
+document.getElementById('f-email').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),email=f.get('email').trim().toLowerCase(),pw=await hash(f.get('password'));
+  const u=users().find(x=>x.email===email&&x.pw===pw);if(!u){document.getElementById('e-email').textContent='Email or password is wrong.';return}localStorage.setItem(SES,u.id);e.target.reset();go('dash')};
+document.getElementById('f-id').onsubmit=e=>{e.preventDefault();let id=new FormData(e.target).get('id').trim().toUpperCase();if(/^\d{6}$/.test(id))id='WC-'+id;
+  const u=users().find(x=>x.id===id);if(!u){document.getElementById('e-id').textContent='No account with that ID on this device. Sign up first.';return}localStorage.setItem(SES,u.id);e.target.reset();go('dash')};
+const tE=document.getElementById('t-email'),tI=document.getElementById('t-id');
+tE.onclick=()=>{tE.classList.add('on');tI.classList.remove('on');document.getElementById('f-email').classList.remove('hidden');document.getElementById('f-id').classList.add('hidden')};
+tI.onclick=()=>{tI.classList.add('on');tE.classList.remove('on');document.getElementById('f-id').classList.remove('hidden');document.getElementById('f-email').classList.add('hidden')};
+go(views.includes(location.hash.slice(1))?location.hash.slice(1):(me()?'dash':'home'));
+</script>
+</body>
+</html>
